@@ -10,6 +10,7 @@ authors    = Stefano Zaghi
 [scaffold]
 toolchain     = linux-gnu
 doctests_sync = src/tests
+fpm           = true
 
 [dependencies]
 deps_dir = src/third_party
