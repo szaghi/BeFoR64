@@ -81,6 +81,20 @@ See the full [Usage guide](https://szaghi.github.io/BeFoR64/guide/usage) for all
 
 ## Install
 
+### One-line install
+
+```bash
+curl -fsSL https://github.com/szaghi/BeFoR64/releases/latest/download/install.sh | bash
+```
+
+It installs the latest release into `~/.local` with the build system you choose among those BeFoR64 ships
+(`--build fobis|fpm|cmake`: a menu asks when you do not say), the compiler you name (`--fc`, `--gnu`, `--intel`,
+`--nvidia`), one install per compiler (`lib/befor64/<compiler>-<version>/`, `include/befor64/<compiler>-<version>/`),
+and makes it usable through pkg-config (`pkg-config --cflags --libs befor64`, with
+`PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig`). Pass options after `bash -s --`, e.g.
+`... | bash -s -- --build cmake --intel --prefix /opt/befor64`; `--help` lists them all, `--uninstall` removes the
+install. The installer is FoBiS's ([One-line installer](https://szaghi.github.io/FoBiS/cookbook/installer)).
+
 ### FoBiS.py
 
 **Standalone** — clone, build, and install in one command:
