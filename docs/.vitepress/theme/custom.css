@@ -2,12 +2,9 @@
    Washi is :root, silver ink is .dark. Every text pair is at least 4.5:1 on its ground.
    Signal yellow #ffe600 is the night ink; on washi it deepens to #8a7000 (thread, seal)
    and #756000 (links, primary button), the darkest yellows that still read as gold. */
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --vp-font-family-base: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --befor64-font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+  --befor64-font-display: var(--sumi-font-display);
   /* ground */
   --vp-c-bg: #f3ede1;
   --vp-c-bg-alt: #ebe3d3;
@@ -82,13 +79,13 @@
   --vp-code-block-bg: #0a0d11;
 }
 
-/* names in the display face, tracked wide */
+/* names in the display face */
 .VPNavBarTitle .title,
 .VPHero .name,
 .VPHero .name .clip {
   font-family: var(--befor64-font-display);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: var(--sumi-font-display-weight);
+  letter-spacing: var(--sumi-font-display-tracking);
 }
 .VPHero .name .clip {
   background: none;
