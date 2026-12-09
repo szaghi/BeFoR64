@@ -93,6 +93,32 @@ FoBiS.py build -lmodes
 FoBiS.py rule -ex makecoverage
 ```
 
+### Standalone install
+
+`fobis install` clones, builds and installs in one command:
+
+```bash
+fobis install szaghi/BeFoR64 --mode static-gnu
+fobis install szaghi/BeFoR64 --mode static-gnu --prefix /path/to/prefix
+```
+
+### As a dependency of your project
+
+Declare BeFoR64 and its own dependency PENF in the `fobos` of your project (`fobis fetch` is not transitive), then
+fetch and build:
+
+```ini
+[dependencies]
+deps_dir = src/third_party
+PENF     = https://github.com/szaghi/PENF :: branch=master
+BeFoR64  = https://github.com/szaghi/BeFoR64 :: branch=master
+```
+
+```bash
+fobis fetch            # fetch and build
+fobis fetch --update   # re-fetch and rebuild
+```
+
 ### Generating API documentation
 
 Requires [Ford](https://github.com/cmacmackin/ford):
@@ -100,4 +126,20 @@ Requires [Ford](https://github.com/cmacmackin/ford):
 ```bash
 pip install ford
 FoBiS.py rule -ex makedoc
+```
+
+## Option 3 — CMake
+
+The `CMakeLists.txt` at the repository root builds the library and its tests, with PENF from `src/third_party/PENF`
+(run `fobis fetch` first, or use a release tarball, which carries it):
+
+```bash
+cmake -B build && cmake --build build
+```
+
+It exports the target `BeFoR64::BeFoR64` in a package config file, in the build and in the install directories:
+
+```cmake
+find_package(BeFoR64)
+target_link_libraries(<target> BeFoR64::BeFoR64)
 ```

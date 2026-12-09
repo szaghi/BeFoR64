@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="196" viewBox="0 0 574 196" role="img" aria-label="docs/examples/decode.f90">
+<title>docs/examples/decode.f90</title>
+<rect x="0.5" y="0.5" width="573" height="195" rx="8" fill="#141820" stroke="#222831"/>
+<path d="M0.5 32V8.5a8 8 0 0 1 8-8h557a8 8 0 0 1 8 8V32z" fill="#0a0d11" stroke="#222831"/>
+<circle cx="18" cy="16" r="6" fill="#3a424d"/><circle cx="38" cy="16" r="6" fill="#3a424d"/><circle cx="58" cy="16" r="6" fill="#3a424d"/>
+<text x="287.0" y="21" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#a9b1bb">docs/examples/decode.f90</text>
+<text font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e8ecf0" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#fff04d">$</tspan> ./decode</tspan>
+<tspan x="18" y="78"><tspan fill="#fff04d">aGVsbG8=</tspan>                  character(5)<tspan fill="#a9b1bb">  -&gt; </tspan>hello</tspan>
+<tspan x="18" y="97"><tspan fill="#fff04d">AAAAAAAA8D8=</tspan>              real(R8P)<tspan fill="#a9b1bb">     -&gt; </tspan>1.0</tspan>
+<tspan x="18" y="116"><tspan fill="#fff04d">AAAAAAAA8D8AAAAAAAAAQA==</tspan>  real(R8P)<tspan fill="#a9b1bb">     -&gt; </tspan>1.0, 2.0</tspan>
+<tspan x="18" y="135"><tspan fill="#fff04d">5wcAAOj///8=</tspan>              integer(I4P)<tspan fill="#a9b1bb">  -&gt; </tspan>2023, -24</tspan>
+<tspan x="18" y="154"><tspan fill="#fff04d">aGVsbG93b3JsZA==</tspan>          character(5)<tspan fill="#a9b1bb">  -&gt; </tspan>hello, world</tspan>
+</text></svg>

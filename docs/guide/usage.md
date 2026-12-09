@@ -116,6 +116,21 @@ Supported array combinations for `pack_data`:
 > For heterogeneous **scalar** packing and character mixing, see the
 > [Features](features) page — those are not yet implemented.
 
+## Round trip
+
+An array of reals out to Base64 and back, its bits compared: `docs/examples/roundtrip.f90`, one of the programs
+`scripts/gallery.sh` runs to draw the gallery of the home page.
+
+<<< @/examples/roundtrip.f90
+
+```text
+$ ./roundtrip
+x(i) = 1/i, i = 1..6, real(R8P) -> 48 bytes
+b64_encode(n=x, code=code)      -> 64 characters
+AAAAAAAA8D8AAAAAAADgP1VVVVVVVdU/AAAAAAAA0D+amZmZmZnJP1VVVVVVVcU/
+b64_decode(code=code, n=y)      -> y bit for bit x: T
+```
+
 ## Module Summary
 
 | Symbol | Description |

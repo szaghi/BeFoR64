@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="196" viewBox="0 0 574 196" role="img" aria-label="docs/examples/encode.f90">
+<title>docs/examples/encode.f90</title>
+<rect x="0.5" y="0.5" width="573" height="195" rx="8" fill="#141820" stroke="#222831"/>
+<path d="M0.5 32V8.5a8 8 0 0 1 8-8h557a8 8 0 0 1 8 8V32z" fill="#0a0d11" stroke="#222831"/>
+<circle cx="18" cy="16" r="6" fill="#3a424d"/><circle cx="38" cy="16" r="6" fill="#3a424d"/><circle cx="58" cy="16" r="6" fill="#3a424d"/>
+<text x="287.0" y="21" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#a9b1bb">docs/examples/encode.f90</text>
+<text font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e8ecf0" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#fff04d">$</tspan> ./encode</tspan>
+<tspan x="18" y="78">&#x27;hello&#x27;<tspan fill="#a9b1bb">               -&gt; </tspan><tspan fill="#fff04d">aGVsbG8=</tspan></tspan>
+<tspan x="18" y="97">1._R8P<tspan fill="#a9b1bb">                -&gt; </tspan><tspan fill="#fff04d">AAAAAAAA8D8=</tspan></tspan>
+<tspan x="18" y="116">[1._R8P, 2._R8P]<tspan fill="#a9b1bb">      -&gt; </tspan><tspan fill="#fff04d">AAAAAAAA8D8AAAAAAAAAQA==</tspan></tspan>
+<tspan x="18" y="135">[2023_I4P, -24_I4P]<tspan fill="#a9b1bb">   -&gt; </tspan><tspan fill="#fff04d">5wcAAOj///8=</tspan></tspan>
+<tspan x="18" y="154">[&#x27;hello&#x27;, &#x27;world&#x27;]<tspan fill="#a9b1bb">    -&gt; </tspan><tspan fill="#fff04d">aGVsbG93b3JsZA==</tspan></tspan>
+</text></svg>

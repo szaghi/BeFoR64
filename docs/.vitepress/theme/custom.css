@@ -111,3 +111,24 @@
   outline: 2px solid var(--befor64-focus);
   outline-offset: 2px;
 }
+
+/* the gallery of the home page: terminal windows rendered by scripts/gallery.sh, each in a light and a dark drawing,
+   the page shows the one of its theme; three to a row on a wide screen, one on a phone */
+.vp-doc .befor64-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 16px 0;
+}
+.vp-doc .befor64-gallery figure { margin: 0; }
+.vp-doc .befor64-gallery figure p { margin: 0; }
+.vp-doc .befor64-gallery img { width: 100%; height: auto; }
+.vp-doc .befor64-gallery figcaption p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+.vp-doc .befor64-gallery .dark-only { display: none; }
+.dark .vp-doc .befor64-gallery .light-only { display: none; }
+.dark .vp-doc .befor64-gallery .dark-only { display: block; }
