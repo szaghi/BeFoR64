@@ -111,6 +111,11 @@ call b64_encode(n=i1_array, code=code64)
 FoBiS, formal), set by `[scaffold] toolchain_image` in `fobos` and synced with `fobis scaffold sync`. On the bare runner:
 `doctests-sync.yml` (project-owned, gfortran 14 via `setup-build-env`), `install.yml`, `release.yml`.
 
+`matrix.yml` runs `scripts/ci/matrix.sh` on the toolchains of `[scaffold] matrix` (LFortran, mode `tests-lfortran`,
+with `--realloc-lhs-arrays`: LFortran does not reallocate on assignment by default). LFortran is non-blocking
+(`NONBLOCKING_FAMILIES`) until `scripts/ci/lfortran-known-failures.txt` is empty: two doctests do not compile and one
+gives a wrong result, all from TRANSFER bugs (lfortran/lfortran#16259, #19526).
+
 ## Documentation
 
 Built with Ford:

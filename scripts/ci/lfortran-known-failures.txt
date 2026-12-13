@@ -1,0 +1,10 @@
+# The BeFoR64 doctests that fail with LFortran, read by scripts/ci/matrix.sh: `name  category  note`.
+# A test that fails and is not listed is a regression; a listed one that passes is fixed: remove it.
+#
+# With LFortran's main at 0.69.0-1421-g4c7b34fa2 (ghcr.io/szaghi/fortran-toolchains:lfortran-0.69-lite) and
+# --realloc-lhs-arrays, the library (PENF included) compiles and 64/67 doctests pass, each compiled on its own. Two do
+# not compile, and since fobis does not link when a compilation fails, CI reports the build failure and runs no test.
+# When this list is empty, make LFortran blocking: drop it from NONBLOCKING_FAMILIES in scripts/ci/matrix.sh.
+befor64-doctest-4   transfer-array-to-scalar  lfortran/lfortran#16259: n = transfer(nI1P, n), integer(I1P) array SOURCE and scalar MOLD of the same type, fails LLVM verification (b64_decode_I1 via b64_decode_up)
+befor64-doctest-28  transfer-array-to-scalar  lfortran/lfortran#16259: as befor64-doctest-4, b64_decode_I1 via b64_decode
+befor64-doctest-37  transfer-to-array-element lfortran/lfortran#19526: s(i) = transfer(nI1P(a:b), s(i)) into a character(5) array element stores blanks for i>1 (b64_decode_string_a)

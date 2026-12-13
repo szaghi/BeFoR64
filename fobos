@@ -11,6 +11,8 @@ authors    = Stefano Zaghi
 toolchain     = linux-gnu
 doctests_sync = src/tests
 fpm           = true
+# LFortran, evaluated by the Matrix workflow (scripts/ci/matrix.sh): the LFortran CI of the ecosystem, after PENF and FACE
+matrix        = linux-lfortran
 
 [dependencies]
 deps_dir = src/third_party
@@ -21,6 +23,7 @@ modes = shared-gnu static-gnu tests-gnu
         shared-gnu-debug static-gnu-debug tests-gnu-debug
         shared-intel static-intel tests-intel
         shared-intel-debug static-intel-debug tests-intel-debug
+        static-lfortran tests-lfortran
 
 [common-variables]
 $CSHARED_GNU = -cpp -c -fPIC -frealloc-lhs
@@ -28,10 +31,13 @@ $CSHARED_INT = -cpp -c -fpic -assume realloc_lhs
 $LSHARED     = -shared
 $CSTATIC_GNU = -cpp -c -frealloc-lhs
 $CSTATIC_INT = -cpp -c -assume realloc_lhs
+# LFortran does not preprocess .F90 by itself: --cpp is mandatory; it reallocates an allocatable array on assignment
+# only with --realloc-lhs-arrays (as -frealloc-lhs and -assume realloc_lhs above)
+$CSTATIC_LF  = -c --cpp --realloc-lhs-arrays
 $DEBUG_GNU   = -Og -g3 -Warray-bounds -Wcharacter-truncation -Wline-truncation -Wimplicit-interface -Wimplicit-procedure -Wunderflow -Wuninitialized -fcheck=all -fmodule-private -ffree-line-length-132 -fimplicit-none -fbacktrace -fdump-core -finit-real=nan -std=f2008 -fall-intrinsics
 $DEBUG_INT   = -O0 -debug all -check all -warn all -extend-source 132 -traceback -gen-interfaces#-fpe-all=0 -fp-stack-check -fstack-protector-all -ftrapuv -no-ftz -std03
 $OPTIMIZE    = -O2
-$EXDIRS      = PENF/src/tests/
+$EXDIRS      = PENF/src/tests/ PENF/docs/
 
 # main modes
 [shared-gnu]
@@ -104,6 +110,18 @@ mklib     = static
 
 [tests-intel-debug]
 template  = template-static-intel-debug
+build_dir = ./exe/
+
+# LFortran (alpha, tested by the Matrix workflow)
+[static-lfortran]
+template  = template-static-lfortran
+target    = src/befor64.F90
+build_dir = ./static/
+output    = libbase64.a
+mklib     = static
+
+[tests-lfortran]
+template  = template-static-lfortran
 build_dir = ./exe/
 
 #templates
@@ -204,6 +222,21 @@ jobs         = 2
 compiler     = intel
 cflags       = $CSTATIC_INT $DEBUG_INT
 lflags       = $DEBUG_INT
+exclude_dirs = $EXDIRS
+mod_dir      = ./mod/
+obj_dir      = ./obj/
+src          = ./src/
+colors       = True
+quiet        = False
+log          = True
+jobs         = 2
+
+# the preprocessing of the CI coverage run (tests-gnu-debug plus PENF_R16P): PENF's sources are built here too
+[template-static-lfortran]
+compiler     = lfortran
+cflags       = $CSTATIC_LF $OPTIMIZE
+lflags       = $OPTIMIZE
+preproc      = -D_ASCII_SUPPORTED -D_UCS4_SUPPORTED -DPENF_R16P
 exclude_dirs = $EXDIRS
 mod_dir      = ./mod/
 obj_dir      = ./obj/
